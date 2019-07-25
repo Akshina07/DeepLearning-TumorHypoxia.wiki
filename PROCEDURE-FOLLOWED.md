@@ -65,9 +65,9 @@
 
    c. For running the scripts, clone the GitHub repository TensorFlow-Tutorials (git clone https://github.com/Hvass-Labs/TensorFlow-Tutorials.git )
         
-4.	TRAINING AND EVALUATION
-I.	LABEL BALANCING AND PRE-PROCESSING
-a.	The transfer value CSV were merged for a particular tumor type BRCA- breast cancer (refer group_cancer_type.py). 4 CSV files were created i.e. 2 for labels and 2 for feature values. 
+## 4. TRAINING AND EVALUATION
+### I. LABEL BALANCING AND PRE-PROCESSING
+   a. The transfer value CSV were merged for a particular tumor type BRCA- breast cancer (refer group_cancer_type.py). 4 CSV files were created i.e. 2 for labels and 2 for feature values. 
 
 
 
