@@ -67,55 +67,56 @@
         
 ## 4. TRAINING AND EVALUATION
 ### I. LABEL BALANCING AND PRE-PROCESSING
-   a. The transfer value CSV were merged for a particular tumor type BRCA- breast cancer (refer group_cancer_type.py). 4 CSV files were created i.e. 2 for labels and 2 for feature values. 
+   a. The transfer value CSV were merged for a particular tumor type BRCA- breast cancer _**(refer group_cancer_type.py)**_. 4 CSV files were created i.e. 2 for labels and 2 for feature values. 
 
-
-
-
-
+    # EXAMPLE (resources reqd: cancer_type.csv)
+    $ python group_cancer_type.py --n1=0 --n1=262 –type=” BRCA”
+    # OUTPUT
+    BRCA_DATA_TRAIN.csv, BRCA_DATA_TEST.csv, BRCA_LABELS_TRAIN.csv,    BRCA_LABELS_TEST.csv
 		
-b.	The training data can be directory used in the fit generator to split into validation set or 
-split_train_valid_features.py can be used.
+   b. The training data can be directory used in the fit generator to split into validation set or 
+_**split_train_valid_features.py**_ can be used.
 
+    # EXAMPLE WITHOUT BALANCING 
+    $ python split_train_valid_features.py 
+    # OUTPUT
+    BRCA_DATA_ONLYTRAIN.csv, BRCA_DATA_VALID.csv, BRCA_LABELS_ONLYTRAIN.csv, BRCA_LABELS_VALID.csv
 
+   c. It was ensured that the proportion of data with each label is maintained i.e. 1:1 ratio maintained for hypoxic and non-hypoxic tiles. _**(refer balance_labels.py)**_
 
+### II.	HYPERPARAMETER TUNING 
 
+   a. Hyperparameter tuning is choosing a set of optimal hyperparameters for a learning algorithm. Performed hyperparameter tuning on a small chunk of the dataset using various combinations of optimizers, activation functions, epochs, batch size and losses. 
 
+   b. Selected the set of parameters who gave best training metrics on the dataset. _**(refer hyper_param_tuning.py)**_
 
+### III. TRAINING
+   a. Two Layer Models: **One fully connected layer (tanh)** and **one classification layer (binary or softmax)**
 
+   b. Multi-layered Models: Several **batch normalization dense layers (tanh and reLU)** and a **final classification layer**. Used dropouts at each layer to prevent overfitting.
 
-c.	It was ensured that the proportion of data with each label is maintained i.e. 1:1 ratio maintained for hypoxic and non-hypoxic tiles. (refer balance_labels.py)
+   c. Parameters Used: loss: mean_squared_error/ spare_categorical_crossentropy, optimizer: SGD (lr=0.01, momentum=0.8) or Adam.
 
+   d. Refer _**model.py and model.sh**_ (for training layers and submission specifications)
 
+   e.Built the model using **Keras API** and ran using several epochs and batch sizes.
 
+### IV. EVALUATION
 
+   a. Calculated auc_scores, accuracy and F1-scores for training, testing and validations sets. 
 
+## 5. RESNET FINE TUNING MODEL
 
+   a. Downloaded data for only one tumor type: Breast Cancer (BRCA); refer 1.
 
+   b. Tiled the images at magnification 5.0, sorted into training, validation and testing sets, and labelled the tiles into label_1 and label_0 (same as the protocol described above)
 
-II.	HYPERPARAMETER TUNING 
-a.	Hyperparameter tuning is choosing a set of optimal hyperparameters for a learning algorithm. Performed hyperparameter tuning on a small chunk of the dataset using various combinations of optimizers, activation functions, epochs, batch size and losses. 
-b.	Selected the set of parameters who gave best training metrics on the dataset. (refer hyper_param_tuning.py)
+    # DATA ORGANIZATION
+    data_resnet_images/
+    train_slides5x/label_1/		train_slides5x/label_0/
+    valid_slides5x/label_1/		valid_slides5x/label_0/
+    test_slides5x/label_1/		test_slides5x/label_0/
 
-III.	TRAINING
-a.	Two Layer Models: One fully connected layer (tanh) and one classification layer (binary or softmax)
-b.	Multi-layered Models: Several batch normalization dense layers (tanh and reLU) and a final classification layer. Used dropouts at each layer to prevent overfitting.
-c.	Parameters Used: loss: mean_squared_error/ spare_categorical_crossentropy, optimizer: SGD (lr=0.01, momentum=0.8) or Adam.
-d.	Refer model.py and model.sh (for training layers and submission specifications)
-e.	Built the model using Keras API and ran using several epochs and batch sizes.
-IV.	EVALUATION
-a.	Calculated auc_scores, accuracy and F1-scores for training, testing and validations sets. 
-
-5.	RESNET FINE TUNING MODEL
-a.	Downloaded data for only one tumor type: Breast Cancer (BRCA); refer 1.
-b.	 Tiled the images at magnification 5.0, sorted into training, validation and testing sets, and labelled the tiles into label_1 and label_0 (same as the protocol described above)
-
-
-
-
-
-
-
-c.	Trained the model using pre-trained Keras50. Fine-tuned the model by setting the base resnet model as non-trainable and adding the classification layers. (refer train_resnet.py)
+   c. Trained the model using pre-trained Keras50. Fine-tuned the model by setting the base resnet model as non-trainable and adding the classification layers. _**(refer train_resnet.py)**_
 
 
